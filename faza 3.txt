@@ -1,0 +1,27 @@
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World");
+
+        String emri = "Kristi"; 
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+        int ora = now.getHour();
+        String pershendetje;
+
+        if (ora < 12) {
+            pershendetje = "Miremengjes";
+        } else if (ora < 18) {
+            pershendetje = "Miredita";
+        } else {
+            pershendetje = "Mirembrema";
+        }
+
+        System.out.println("Pershendetje, " + emri + "!");
+        System.out.println("Sot eshte: " + now.format(formatter));
+        System.out.println(pershendetje + " dhe mire se erdhe ne Java!");
+    }
+}
