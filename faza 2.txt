@@ -1,6 +1,27 @@
-public class HelloWorld {
+
+public class CastingDemo {
     public static void main(String[] args) {
-        System.out.println("Hello, World");
+     
+        int numri = 100;
+        long numriIgjate = numri;
+        System.out.println("int -> long: " + numriIgjate);
+
+        float temperatura = 23.5f;
+        double tempDouble = temperatura;
+        System.out.println("float -> double: " + tempDouble);
+
+   
+        double numriDouble = 3.14;
+        int numriInt = (int) numriDouble;
+        System.out.println("double -> int: " + numriInt);
+
+        long gjatesi = 3000000000L;
+        int gabim = (int) gjatesi; 
+        System.out.println("long -> int (overflow): " + gabim);
+
+ 
+        byte b = 127;
+        byte bOverflow = (byte)(b + 1); 
+        System.out.println("byte overflow: 127 + 1 = " + bOverflow);
     }
 }
-

@@ -1,0 +1,49 @@
+// TicketCalculator.java
+import java.util.Scanner;
+
+public class TicketCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        final double TVSH = 0.10;
+        final int ZBRITJE_NX = 5;
+
+     
+        System.out.print("Shkruaj cmimin baze (lek): ");
+        int baza = sc.nextInt();
+
+       
+        if (baza <= 0) {
+            System.out.println("Gabim: çmimi baze duhet te jete > 0.");
+            return; 
+        }
+
+        System.out.print("A je nxenes? (true/false): ");
+        boolean isStudent = false;
+
+        if (sc.hasNextBoolean()) {
+            isStudent = sc.nextBoolean();
+        } else {
+            System.out.println("Vlere e pavlefshme. Supozojme që nuk je nxenes.");
+        }
+
+ 
+        double tvsh = baza * TVSH;
+        double meTvsh = baza + tvsh;
+
+        int zbritje = isStudent ? ZBRITJE_NX : 0;
+        double total = meTvsh - zbritje;
+
+      
+        int totalLek = (int)Math.round(total);
+
+       
+        System.out.println("cmimi baze: " + baza + " lek");
+        System.out.println("TVSH (10%): " + tvsh + " lek");
+        System.out.println("Me TVSH: " + meTvsh + " lek");
+        if (isStudent) {
+            System.out.println("Zbritje nxenesi: " + zbritje + " lek");
+        }
+        System.out.println("Totali per pagese: " + totalLek + " lek");
+    }
+}
